@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Indo Tenses">
+<title>Indonesian Aspects → English Tenses</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f5f4f0;min-height:100vh;padding:calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border-radius:14px;padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:21px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.subtitle{font-size:13px;color:#666;margin-bottom:1.5rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab{padding:5px 13px;border-radius:20px;border:1px solid #c8c5be;background:transparent;color:#555;font-size:13px;cursor:pointer;transition:all .15s}
+.tab.active{background:#e8f0fe;color:#1a56db;border-color:#b4c8f8;font-weight:500}
+.tab:hover:not(.active){background:#f0efeb}
+.section{display:none}
+.section.active{display:block}
+.card{background:#fff;border:1px solid #e0deda;border-radius:10px;padding:1rem 1.25rem;margin-bottom:12px}
+.card-title{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;white-space:nowrap}
+.b-blue{background:#e8f0fe;color:#1a56db;border:1px solid #b4c8f8}
+.b-green{background:#e6f4ea;color:#1a7a3a;border:1px solid #a8dab5}
+.b-amber{background:#fef3e2;color:#92400e;border:1px solid #f9c96a}
+.b-red{background:#fde8e8;color:#9b1c1c;border:1px solid #f9a8a8}
+.formula-box{background:#f0efeb;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:12.5px;font-family:'Courier New',monospace;color:#1a1a1a;line-height:1.8;border:1px solid #e0deda}
+.marker-row{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.marker{font-size:12px;padding:2px 9px;border-radius:12px;background:#f7f7f5;color:#555;border:1px solid #e0deda}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th{text-align:left;padding:6px 10px;color:#888;font-weight:500;border-bottom:1px solid #e0deda;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+td{padding:7px 10px;border-bottom:1px solid #e0deda;color:#1a1a1a;vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+td.id{color:#666}
+.info-box{border-left:3px solid #b4c8f8;background:#eff6ff;padding:10px 14px;margin:10px 0;font-size:13px;color:#1d4ed8;line-height:1.6;border-radius:0 6px 6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stat-card{background:#f7f7f5;border-radius:8px;padding:12px 14px;border:1px solid #e0deda}
+.stat-label{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.stat-val{font-size:15px;font-weight:600;color:#1a1a1a}
+.stat-sub{font-size:12px;color:#666;margin-top:2px}
+.sec-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#aaa;margin:1.5rem 0 8px}
+code{background:#f0efeb;padding:1px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:12px;border:1px solid #e0deda}
+.ok{color:#166534}
+.err{color:#b91c1c}
+@media(max-width:480px){body{padding:10px}.wrap{padding:1rem;border-radius:10px}table{font-size:12px}.tabs{position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}.tab{font-size:12px;padding:5px 10px}}
+</style>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./service-worker.js').catch(function(err){console.log('SW registration failed', err);});
+  });
+}
+</script>
+</head>
+<body>
+
+<div class="wrap">
+<h2 style="position:absolute;left:-9999px">Modul transliterasi aspek bahasa Indonesia ke 16 tenses bahasa Inggris</h2>
+<h1>Transliteration: Indonesian Aspects → English Tenses</h1>
+<p class="subtitle">Aspek bahasa Indonesia + konteks waktu → tense + aspect bahasa Inggris</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('overview')">Konsep Dasar</button>
+  <button class="tab" onclick="show('simple')">Simple Tenses</button>
+  <button class="tab" onclick="show('continuous')">Continuous</button>
+  <button class="tab" onclick="show('perfect')">Perfect</button>
+  <button class="tab" onclick="show('perfectcont')">Perfect Continuous</button>
+  <button class="tab" onclick="show('master')">Master Table</button>
+  <button class="tab" onclick="show('rules')">Aturan Kritis</button>
+</div>
+
+<!-- OVERVIEW -->
+<div class="section active" id="overview">
+  <div class="info-box">Bahasa Indonesia = <strong>aspect-driven</strong> (sinyal keadaan aksi)<br>Bahasa Inggris = <strong>tense + aspect</strong> (waktu + keadaan aksi)<br>→ Bukan menerjemahkan kata, tapi mengkonversi konsep aspek ke struktur gramatikal</div>
+  <p class="sec-label">Formula Transliterasi</p>
+  <div class="formula-box">[ASPEK INDONESIA] + [KONTEKS WAKTU] → [TENSE + ASPECT INGGRIS]</div>
+  <p class="sec-label">16 Tenses Bahasa Inggris</p>
+  <div class="grid2">
+    <div class="stat-card"><div class="stat-label">Simple</div><div class="stat-val">4 tenses</div><div class="stat-sub">Present · Past · Future · Future Past</div></div>
+    <div class="stat-card"><div class="stat-label">Continuous</div><div class="stat-val">4 tenses</div><div class="stat-sub">Present · Past · Future · Future Past</div></div>
+    <div class="stat-card"><div class="stat-label">Perfect</div><div class="stat-val">4 tenses</div><div class="stat-sub">Present · Past · Future · Future Past</div></div>
+    <div class="stat-card"><div class="stat-label">Perfect Continuous</div><div class="stat-val">4 tenses</div><div class="stat-sub">Present · Past · Future · Future Past</div></div>
+  </div>
+  <p class="sec-label">Penanda Aspek Utama</p>
+  <div class="card">
+    <table>
+      <tr><th>Penanda</th><th>Konsep</th><th>→ Tense Utama</th></tr>
+      <tr><td><code>sedang / lagi</code></td><td class="id">aksi berlangsung</td><td>Continuous</td></tr>
+      <tr><td><code>sudah / telah</code></td><td class="id">aksi selesai</td><td>Perfect / Simple Past</td></tr>
+      <tr><td><code>akan</code></td><td class="id">aksi mendatang</td><td>Future forms</td></tr>
+      <tr><td><code>pernah</code></td><td class="id">pengalaman lampau</td><td>Present Perfect</td></tr>
+      <tr><td><code>baru saja</code></td><td class="id">baru selesai</td><td>Present Perfect</td></tr>
+      <tr><td><code>masih</code></td><td class="id">masih berlangsung</td><td>Continuous / Perfect Cont.</td></tr>
+      <tr><td><code>belum</code></td><td class="id">belum terjadi</td><td>Present Perfect (neg)</td></tr>
+      <tr><td><code>sering / biasanya</code></td><td class="id">kebiasaan</td><td>Simple Present</td></tr>
+      <tr><td><code>dulu / dahulu</code></td><td class="id">kebiasaan masa lalu</td><td>Simple Past / Used to</td></tr>
+      <tr><td><code>—</code> (tanpa penanda)</td><td class="id">fakta / umum</td><td>Simple Present</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SIMPLE TENSES -->
+<div class="section" id="simple">
+  <div class="card">
+    <div class="card-title">Simple Present <span class="badge b-blue">fakta · kebiasaan · jadwal</span></div>
+    <div class="formula-box">(+) S + V1 (s/es) + ...<br>(−) S + do/does + not + V1 + ...<br>(?) Do/Does + S + V1 + ...?</div>
+    <div class="marker-row"><span class="marker">sering</span><span class="marker">selalu</span><span class="marker">biasanya</span><span class="marker">setiap hari</span><span class="marker">fakta umum</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sering membaca buku.</td><td>I often read books.</td></tr>
+      <tr><td class="id">Air mendidih pada 100°C.</td><td>Water boils at 100°C.</td></tr>
+      <tr><td class="id">Dia tidak suka kopi.</td><td>She doesn't like coffee.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Simple Past <span class="badge b-blue">aksi selesai + waktu spesifik</span></div>
+    <div class="formula-box">(+) S + V2 + ...<br>(−) S + did + not + V1 + ...<br>(?) Did + S + V1 + ...?</div>
+    <div class="marker-row"><span class="marker">kemarin</span><span class="marker">tadi pagi</span><span class="marker">minggu lalu</span><span class="marker">sudah (+ waktu)</span><span class="marker">waktu kecil</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sudah makan tadi pagi.</td><td>I ate this morning.</td></tr>
+      <tr><td class="id">Dia pergi kemarin.</td><td>She went yesterday.</td></tr>
+      <tr><td class="id">Kami tidak datang minggu lalu.</td><td>We didn't come last week.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Simple Future <span class="badge b-blue">rencana · prediksi</span></div>
+    <div class="formula-box">(+) S + will + V1 + ...  &nbsp;atau&nbsp;  S + be going to + V1 + ...<br>(−) S + will + not + V1 + ...<br>(?) Will + S + V1 + ...?</div>
+    <div class="marker-row"><span class="marker">akan</span><span class="marker">besok</span><span class="marker">minggu depan</span><span class="marker">nanti</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya akan pergi besok.</td><td>I will go tomorrow.</td></tr>
+      <tr><td class="id">Dia akan belajar malam ini.</td><td>She is going to study tonight.</td></tr>
+      <tr><td class="id">Kami tidak akan datang.</td><td>We will not come.</td></tr>
+    </table>
+    <div class="info-box" style="margin-top:10px"><strong>will</strong> = keputusan spontan / prediksi tanpa bukti<br><strong>going to</strong> = rencana sudah diputuskan / ada bukti yang terlihat</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Future in the Past <span class="badge b-amber">rencana dari sudut pandang masa lalu</span></div>
+    <div class="formula-box">(+) S + would + V1 + ...<br>(−) S + would + not + V1 + ...<br>(?) Would + S + V1 + ...?</div>
+    <div class="marker-row"><span class="marker">akan (dalam konteks masa lalu)</span><span class="marker">berencana tapi sudah berlalu</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Dia bilang dia akan datang.</td><td>He said he would come.</td></tr>
+      <tr><td class="id">Saya tahu dia akan menang.</td><td>I knew she would win.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- CONTINUOUS -->
+<div class="section" id="continuous">
+  <div class="card">
+    <div class="card-title">Present Continuous <span class="badge b-green">aksi berlangsung sekarang</span></div>
+    <div class="formula-box">(+) S + am/is/are + V-ing + ...<br>(−) S + am/is/are + not + V-ing + ...<br>(?) Am/Is/Are + S + V-ing + ...?</div>
+    <div class="marker-row"><span class="marker">sedang</span><span class="marker">lagi</span><span class="marker">sekarang</span><span class="marker">saat ini</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sedang makan.</td><td>I am eating.</td></tr>
+      <tr><td class="id">Mereka sedang bermain.</td><td>They are playing.</td></tr>
+      <tr><td class="id">Dia tidak sedang belajar.</td><td>She is not studying.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Past Continuous <span class="badge b-green">aksi berlangsung di masa lalu</span></div>
+    <div class="formula-box">(+) S + was/were + V-ing + ...<br>(−) S + was/were + not + V-ing + ...<br>(?) Was/Were + S + V-ing + ...?</div>
+    <div class="marker-row"><span class="marker">sedang (kemarin/waktu itu)</span><span class="marker">ketika</span><span class="marker">saat</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sedang belajar tadi malam.</td><td>I was studying last night.</td></tr>
+      <tr><td class="id">Dia sedang tidur ketika saya datang.</td><td>She was sleeping when I arrived.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Future Continuous <span class="badge b-green">aksi akan berlangsung di masa depan</span></div>
+    <div class="formula-box">(+) S + will + be + V-ing + ...<br>(−) S + will + not + be + V-ing + ...<br>(?) Will + S + be + V-ing + ...?</div>
+    <div class="marker-row"><span class="marker">akan sedang</span><span class="marker">pada saat itu nanti</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya akan sedang bekerja besok jam 9.</td><td>I will be working at 9 tomorrow.</td></tr>
+      <tr><td class="id">Dia akan sedang tidur waktu kamu tiba.</td><td>She will be sleeping when you arrive.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Past Future Continuous <span class="badge b-amber">aksi berlangsung di masa depan (dari sudut pandang masa lalu)</span></div>
+    <div class="formula-box">(+) S + would + be + V-ing + ...<br>(−) S + would + not + be + V-ing + ...<br>(?) Would + S + be + V-ing + ...?</div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Dia bilang dia akan sedang bekerja saat itu.</td><td>He said he would be working at that time.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- PERFECT -->
+<div class="section" id="perfect">
+  <div class="card">
+    <div class="card-title">Present Perfect <span class="badge b-amber">selesai · relevan sekarang · tanpa waktu spesifik</span></div>
+    <div class="formula-box">(+) S + have/has + V3 + ...<br>(−) S + have/has + not + V3 + ...<br>(?) Have/Has + S + V3 + ...?</div>
+    <div class="marker-row"><span class="marker">sudah (tanpa waktu)</span><span class="marker">pernah</span><span class="marker">belum</span><span class="marker">baru saja</span><span class="marker">already / yet / ever / just</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sudah makan.</td><td>I have eaten.</td></tr>
+      <tr><td class="id">Saya pernah ke Bali.</td><td>I have been to Bali.</td></tr>
+      <tr><td class="id">Saya belum makan.</td><td>I haven't eaten.</td></tr>
+      <tr><td class="id">Saya baru saja makan.</td><td>I have just eaten.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Past Perfect <span class="badge b-amber">selesai sebelum aksi lain di masa lalu</span></div>
+    <div class="formula-box">(+) S + had + V3 + ...<br>(−) S + had + not + V3 + ...<br>(?) Had + S + V3 + ...?</div>
+    <div class="marker-row"><span class="marker">sudah (sebelum past event)</span><span class="marker">sebelum</span><span class="marker">after / before / when</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sudah makan sebelum dia datang.</td><td>I had eaten before she arrived.</td></tr>
+      <tr><td class="id">Dia sudah pergi ketika saya tiba.</td><td>He had left when I arrived.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Future Perfect <span class="badge b-amber">akan selesai sebelum waktu tertentu di masa depan</span></div>
+    <div class="formula-box">(+) S + will + have + V3 + ...<br>(−) S + will + not + have + V3 + ...<br>(?) Will + S + have + V3 + ...?</div>
+    <div class="marker-row"><span class="marker">akan sudah</span><span class="marker">by (deadline masa depan)</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya akan sudah selesai besok jam 5.</td><td>I will have finished by 5 tomorrow.</td></tr>
+      <tr><td class="id">Dia akan sudah pergi saat kamu tiba.</td><td>She will have left by the time you arrive.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Past Future Perfect <span class="badge b-amber">akan sudah selesai (dari sudut pandang masa lalu)</span></div>
+    <div class="formula-box">(+) S + would + have + V3 + ...<br>(−) S + would + not + have + V3 + ...<br>(?) Would + S + have + V3 + ...?</div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Dia bilang dia akan sudah selesai saat itu.</td><td>He said he would have finished by then.</td></tr>
+      <tr><td class="id">Seandainya belajar, dia pasti sudah lulus.</td><td>If she had studied, she would have passed.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- PERFECT CONTINUOUS -->
+<div class="section" id="perfectcont">
+  <div class="card">
+    <div class="card-title">Present Perfect Continuous <span class="badge b-red">dimulai di masa lalu, masih berlangsung</span></div>
+    <div class="formula-box">(+) S + have/has + been + V-ing + ...<br>(−) S + have/has + not + been + V-ing + ...<br>(?) Have/Has + S + been + V-ing + ...?</div>
+    <div class="marker-row"><span class="marker">masih (sejak/selama)</span><span class="marker">sudah … selama</span><span class="marker">for / since</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sudah belajar selama 2 jam.</td><td>I have been studying for 2 hours.</td></tr>
+      <tr><td class="id">Dia masih tinggal di sini sejak 2020.</td><td>She has been living here since 2020.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Past Perfect Continuous <span class="badge b-red">berlangsung hingga titik tertentu di masa lalu</span></div>
+    <div class="formula-box">(+) S + had + been + V-ing + ...<br>(−) S + had + not + been + V-ing + ...<br>(?) Had + S + been + V-ing + ...?</div>
+    <div class="marker-row"><span class="marker">sudah … selama (sebelum past event)</span><span class="marker">for / since (past context)</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sudah belajar 3 jam sebelum ujian.</td><td>I had been studying for 3 hours before the exam started.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Future Perfect Continuous <span class="badge b-red">akan terus berlangsung hingga waktu tertentu</span></div>
+    <div class="formula-box">(+) S + will + have + been + V-ing + ...<br>(−) S + will + not + have + been + V-ing + ...<br>(?) Will + S + have + been + V-ing + ...?</div>
+    <div class="marker-row"><span class="marker">akan sudah berlangsung selama</span><span class="marker">by … for</span></div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Besok saya akan sudah belajar selama 5 jam.</td><td>By tomorrow, I will have been studying for 5 hours.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Past Future Perfect Continuous <span class="badge b-amber">berlangsung lama sebelum titik masa lalu (sudut pandang masa lalu)</span></div>
+    <div class="formula-box">(+) S + would + have + been + V-ing + ...<br>(−) S + would + not + have + been + V-ing + ...<br>(?) Would + S + have + been + V-ing + ...?</div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Dia bilang akan sudah bekerja 10 tahun saat pensiun.</td><td>He said he would have been working for 10 years by retirement.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- MASTER TABLE -->
+<div class="section" id="master">
+  <div class="card">
+    <div class="card-title">Penanda Aspek → English Tense (Semua 16 Tenses)</div>
+    <table>
+      <tr><th>Penanda Indonesia</th><th>Konsep</th><th>Tense</th><th>Rumus Inti</th></tr>
+      <tr><td><code>sedang / lagi</code></td><td class="id">ongoing sekarang</td><td>Present Continuous</td><td>S + is/are + V-ing</td></tr>
+      <tr><td><code>sedang (masa lalu)</code></td><td class="id">ongoing past</td><td>Past Continuous</td><td>S + was/were + V-ing</td></tr>
+      <tr><td><code>akan sedang</code></td><td class="id">ongoing future</td><td>Future Continuous</td><td>S + will be + V-ing</td></tr>
+      <tr><td><code>akan sedang (past)</code></td><td class="id">ongoing future in past</td><td>Past Future Continuous</td><td>S + would be + V-ing</td></tr>
+      <tr><td><code>sudah</code> (tanpa waktu)</td><td class="id">completed, relevan kini</td><td>Present Perfect</td><td>S + have/has + V3</td></tr>
+      <tr><td><code>sudah</code> + waktu spesifik</td><td class="id">completed past</td><td>Simple Past</td><td>S + V2</td></tr>
+      <tr><td><code>sudah</code> (sebelum past)</td><td class="id">past before past</td><td>Past Perfect</td><td>S + had + V3</td></tr>
+      <tr><td><code>akan sudah</code></td><td class="id">completed future</td><td>Future Perfect</td><td>S + will have + V3</td></tr>
+      <tr><td><code>akan sudah (past)</code></td><td class="id">completed future in past</td><td>Past Future Perfect</td><td>S + would have + V3</td></tr>
+      <tr><td><code>pernah</code></td><td class="id">pengalaman</td><td>Present Perfect</td><td>S + have/has + V3</td></tr>
+      <tr><td><code>baru saja</code></td><td class="id">just completed</td><td>Present Perfect</td><td>S + have/has + just + V3</td></tr>
+      <tr><td><code>belum</code></td><td class="id">not yet</td><td>Present Perfect (neg)</td><td>S + haven't/hasn't + V3</td></tr>
+      <tr><td><code>masih</code> + durasi/since</td><td class="id">still ongoing + duration</td><td>Present Perfect Cont.</td><td>S + have/has been + V-ing</td></tr>
+      <tr><td><code>masih</code> (sekarang saja)</td><td class="id">still now</td><td>Present Continuous</td><td>S + am/is/are + V-ing</td></tr>
+      <tr><td><code>sudah … selama</code> (past)</td><td class="id">duration until past point</td><td>Past Perfect Cont.</td><td>S + had been + V-ing</td></tr>
+      <tr><td><code>akan sudah … selama</code></td><td class="id">duration until future point</td><td>Future Perfect Cont.</td><td>S + will have been + V-ing</td></tr>
+      <tr><td><code>akan</code></td><td class="id">rencana / prediksi</td><td>Simple Future</td><td>S + will + V1</td></tr>
+      <tr><td><code>akan (dalam past)</code></td><td class="id">future in past</td><td>Past Future</td><td>S + would + V1</td></tr>
+      <tr><td><code>sering / biasanya</code></td><td class="id">kebiasaan</td><td>Simple Present</td><td>S + V1 (s/es)</td></tr>
+      <tr><td><code>dulu / dahulu</code></td><td class="id">kebiasaan masa lalu</td><td>Simple Past / Used to</td><td>S + used to + V1</td></tr>
+      <tr><td>— (fakta umum)</td><td class="id">general truth</td><td>Simple Present</td><td>S + V1 (s/es)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="section" id="rules">
+  <div class="card">
+    <div class="card-title">Aturan 1 — Waktu spesifik → Simple Past</div>
+    <div class="info-box">Jika ada keterangan waktu yang jelas (yesterday, last week, tadi pagi, kemarin), gunakan Simple Past — BUKAN Present Perfect</div>
+    <table><tr><th>Salah</th><th>Benar</th></tr>
+      <tr><td class="err">I have eaten yesterday.</td><td class="ok">I ate yesterday.</td></tr>
+      <tr><td class="err">She has gone last week.</td><td class="ok">She went last week.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Aturan 2 — "Sudah" tidak selalu Present Perfect</div>
+    <div class="info-box">Sudah tanpa waktu → Present Perfect<br>Sudah dengan waktu spesifik → Simple Past</div>
+    <table><tr><th>Indonesia</th><th>Tense</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sudah makan.</td><td>Present Perfect</td><td>I have eaten.</td></tr>
+      <tr><td class="id">Saya sudah makan tadi.</td><td>Simple Past</td><td>I ate earlier.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Aturan 3 — Bahasa Indonesia ambigu, Inggris harus eksplisit</div>
+    <div class="info-box">"Saya makan" bisa berarti present, past, atau future. Dalam bahasa Inggris harus dipilih berdasarkan konteks.</div>
+    <table><tr><th>Konteks</th><th>Inggris</th></tr>
+      <tr><td class="id">kebiasaan sehari-hari</td><td>I eat rice every day.</td></tr>
+      <tr><td class="id">tadi makan</td><td>I ate earlier.</td></tr>
+      <tr><td class="id">akan makan nanti</td><td>I will eat later.</td></tr>
+      <tr><td class="id">sedang makan sekarang</td><td>I am eating.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Aturan 4 — "Masih" → pilih berdasarkan durasi</div>
+    <div class="info-box">Masih + berlangsung sekarang saja → Present Continuous<br>Masih + berlangsung sejak dulu / ada durasi → Present Perfect Continuous</div>
+    <table><tr><th>Indonesia</th><th>Tense</th><th>Inggris</th></tr>
+      <tr><td class="id">Dia masih belajar.</td><td>Present Continuous</td><td>She is still studying.</td></tr>
+      <tr><td class="id">Dia masih belajar sejak pagi.</td><td>Present Perfect Cont.</td><td>She has been studying since this morning.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Aturan 5 — will vs going to</div>
+    <div class="info-box">will → keputusan spontan, prediksi murni tanpa bukti<br>going to → rencana yang sudah diputuskan, atau ada bukti yang terlihat</div>
+    <table><tr><th>Situasi</th><th>Inggris</th></tr>
+      <tr><td class="id">baru memutuskan sekarang</td><td>I'll help you. (will)</td></tr>
+      <tr><td class="id">sudah direncanakan</td><td>I'm going to study tonight. (going to)</td></tr>
+      <tr><td class="id">langit mendung → akan hujan</td><td>It's going to rain. (ada bukti)</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Aturan 6 — Double aspect → Perfect Continuous</div>
+    <div class="info-box">sudah + sedang (berlangsung selama durasi tertentu) → Perfect Continuous</div>
+    <table><tr><th>Indonesia</th><th>Inggris</th></tr>
+      <tr><td class="id">Saya sudah belajar selama 2 jam.</td><td>I have been studying for 2 hours.</td></tr>
+      <tr><td class="id">Dia sudah bekerja di sini sejak 2018.</td><td>She has been working here since 2018.</td></tr>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  var tabs=['overview','simple','continuous','perfect','perfectcont','master','rules'];
+  document.querySelectorAll('.tab')[tabs.indexOf(id)].classList.add('active');
+}
+</script>
+
+</body>
+</html>
